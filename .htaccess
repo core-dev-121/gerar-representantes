@@ -1,0 +1,6 @@
+# Proteção extra: se a raiz do projeto ficar exposta na web por engano, tudo é
+# redirecionado para public/. O correto é apontar o subdomínio direto para public/.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(?!public/)(.*)$ public/$1 [L]
+</IfModule>

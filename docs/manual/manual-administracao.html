@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Manual de Administração — Gestão de Representantes · Gerar in Vitro</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 20mm; }
+  :root { --roxo: #6a3d9a; --roxo-esc: #4a2a70; --roxo-claro: #f1ebf8; --verde: #2fa85a; --verde-claro: #e6f6ec; --ambar: #f0b429; --texto: #2a2238; --cinza: #6b5d82; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; color: var(--texto); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { color: var(--roxo-esc); line-height: 1.25; }
+  h1 { font-size: 21pt; margin: 0 0 4mm; padding-bottom: 2mm; border-bottom: 3px solid var(--verde); break-before: page; }
+  h1 .num { color: var(--verde); margin-right: 3mm; }
+  h2 { font-size: 13.5pt; margin: 7mm 0 2mm; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 5mm 0 1.5mm; break-after: avoid; }
+  p { margin: 0 0 2.5mm; }
+  ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  b, strong { color: #1d1530; }
+  code { font-family: Consolas, monospace; font-size: 9.5pt; background: var(--roxo-claro); padding: 0 1.2mm; border-radius: 1mm; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+  th { background: var(--roxo); color: #fff; text-align: left; padding: 1.8mm 2.5mm; font-weight: 600; }
+  td { padding: 1.6mm 2.5mm; border-bottom: 1px solid #e4dcef; vertical-align: top; }
+  tr:nth-child(even) td { background: #faf7fd; }
+  .caixa { border-radius: 2.5mm; padding: 3mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+  .dica { background: var(--verde-claro); border-left: 4px solid var(--verde); }
+  .atencao { background: #fff6e0; border-left: 4px solid var(--ambar); }
+  .info { background: var(--roxo-claro); border-left: 4px solid var(--roxo); }
+  .caixa > b:first-child { display: block; margin-bottom: 1mm; }
+  figure { margin: 3mm 0 5mm; text-align: center; break-inside: avoid; }
+  figure img { border: 1px solid #ddd3ea; border-radius: 2mm; box-shadow: 0 1mm 3mm rgba(60, 30, 100, .10); }
+  figure.larga img { width: 100%; }
+  figure.cel img { width: 58mm; }
+  figcaption { font-size: 8.5pt; color: var(--cinza); margin-top: 1.5mm; }
+  .par { display: flex; gap: 8mm; justify-content: center; align-items: flex-start; margin: 3mm 0 5mm; break-inside: avoid; }
+  .par figure { margin: 0; }
+  .lado { display: flex; gap: 7mm; align-items: flex-start; break-inside: avoid; margin: 2mm 0 4mm; }
+  .lado > figure { margin: 0; flex: 0 0 58mm; }
+  .lado > div { flex: 1; }
+  .passos { counter-reset: p; list-style: none; padding-left: 0; }
+  .passos > li { counter-increment: p; position: relative; padding-left: 9mm; margin-bottom: 2mm; }
+  .passos > li::before { content: counter(p); position: absolute; left: 0; top: 0; width: 6mm; height: 6mm; border-radius: 50%; background: var(--roxo); color: #fff; font-weight: 700; font-size: 8.5pt; display: flex; align-items: center; justify-content: center; }
+  .chip { display: inline-block; font-size: 8.5pt; font-weight: 600; padding: .2mm 2mm; border-radius: 10mm; background: #fff1cc; color: #7a5200; white-space: nowrap; }
+  .chip.v { background: var(--verde-claro); color: #17703a; }
+  .chip.r { background: var(--roxo-claro); color: var(--roxo-esc); }
+  .chip.a { background: #fde9c3; color: #7a5200; }
+
+  /* Capa */
+  .capa { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; padding: 10mm 4mm 0; }
+  .capa .topo img { width: 78mm; }
+  .capa .meio h1 { border: 0; font-size: 30pt; margin: 0 0 3mm; break-before: auto; color: var(--roxo-esc); }
+  .capa .meio .sub { font-size: 14pt; color: var(--cinza); }
+  .capa .faixa { height: 4mm; border-radius: 2mm; background: linear-gradient(90deg, var(--roxo), var(--verde)); margin: 8mm 0; width: 70mm; }
+  .capa .rodape { font-size: 9.5pt; color: var(--cinza); border-top: 1px solid #e4dcef; padding-top: 4mm; }
+  .capa .rodape table { font-size: 9.5pt; margin: 0; }
+  .capa .rodape td { border: 0; padding: .6mm 0; background: none !important; }
+
+  /* Sumário */
+  .sumario { break-before: page; }
+  .sumario h1 { break-before: auto; }
+  .sumario ol { list-style: none; padding: 0; font-size: 11pt; }
+  .sumario > ol > li { margin: 2.2mm 0; font-weight: 600; color: var(--roxo-esc); }
+  .sumario ol ol { font-weight: 400; color: var(--texto); font-size: 9.5pt; padding-left: 8mm; margin-top: 1mm; }
+  .sumario ol ol li { margin: .6mm 0; }
+</style>
+</head>
+<body>
+
+<!-- ============================== CAPA ============================== -->
+<section class="capa">
+  <div class="topo"><img src="../../public/assets/img/logo.png" alt="Gerar in Vitro"></div>
+  <div class="meio">
+    <h1>Manual de Administração</h1>
+    <div class="sub">Aplicativo de Gestão de Representantes Comerciais</div>
+    <div class="faixa"></div>
+    <p style="max-width:140mm">Guia para gestores e administradores: cadastro de usuários, médicos, unidades e metas, leitura do painel de gestão, relatórios, configurações e LGPD. Inclui guias rápidos para treinar os representantes e a recepção.</p>
+  </div>
+  <div class="rodape">
+    <table>
+      <tr><td style="width:40mm">Endereço do sistema</td><td><b>https://app.gerarinvitro.com.br</b></td></tr>
+      <tr><td>Versão do sistema</td><td>1.1.0</td></tr>
+      <tr><td>Edição do manual</td><td>Dezembro de 2026</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- ============================== SUMÁRIO ============================== -->
+<section class="sumario">
+  <h1>Sumário</h1>
+  <ol>
+    <li>1. Visão geral
+      <ol><li>Perfis de acesso</li><li>Como acessar e instalar no celular</li></ol></li>
+    <li>2. Primeiros passos após a instalação</li>
+    <li>3. Guia do representante (para treinamento)
+      <ol><li>Tela inicial</li><li>Registrar uma visita (check-in)</li><li>Encerrar a visita (check-out)</li><li>Médicos que precisam de nova visita</li><li>Sem internet</li><li>Minha Rota e quilometragem</li><li>Médicos e Resultados</li></ol></li>
+    <li>4. Registrar encaminhamentos de pacientes</li>
+    <li>5. Painel de gestão
+      <ol><li>Filtros</li><li>Dashboard e indicadores</li><li>Mapa de visitas</li><li>Equipe</li><li>Visitas e alertas</li><li>Relatórios em PDF e Excel</li></ol></li>
+    <li>6. Administração
+      <ol><li>Usuários</li><li>Metas</li><li>Médicos: cadastro, classificação e localização</li><li>Importar planilha de médicos</li><li>Especialidades e unidades</li><li>Configurações</li><li>Auditoria e Sistema</li></ol></li>
+    <li>7. LGPD: proteção de dados</li>
+    <li>8. Backup e segurança</li>
+    <li>9. Perguntas frequentes e solução de problemas</li>
+  </ol>
+</section>
+
+<!-- ============================== 1 ============================== -->
+<h1><span class="num">1</span>Visão geral</h1>
+<p>O aplicativo organiza o trabalho dos representantes comerciais da Gerar in Vitro: as visitas aos médicos são registradas com <b>check-in e check-out validados por GPS</b>, a quilometragem entre visitas é calculada pela rota real, e o gestor ou a recepção registra quais médicos encaminham pacientes. Com esses dados, o painel de gestão mostra produtividade, taxa de conversão, ranking da equipe, mapa e relatórios.</p>
+<p>É um <b>PWA</b> (aplicativo web progressivo): funciona pelo navegador em Android, iPhone e computador, e pode ser instalado na tela inicial do celular como um aplicativo comum, sem passar por lojas de aplicativos.</p>
+
+<h2>1.1 Perfis de acesso</h2>
+<p>Cada pessoa tem um login próprio (e-mail e senha) e um perfil, que define o que ela vê:</p>
+<table>
+  <tr><th style="width:30mm">Perfil</th><th>O que pode fazer</th></tr>
+  <tr><td><b>Representante</b></td><td>Registra visitas (check-in/check-out), cadastra e consulta médicos, planeja o roteiro do dia, vê sua rota, quilometragem, metas e resultados. Vê apenas os próprios dados.</td></tr>
+  <tr><td><b>Recepção</b> (opcional)</td><td>Registra os pacientes encaminhados por médicos e consulta o cadastro de médicos.</td></tr>
+  <tr><td><b>Gestor</b></td><td>Painel de gestão, mapa, equipe, visitas e alertas, relatórios, encaminhamentos, cadastro de médicos, metas e cadastro de <b>representantes</b>. Com a unidade <b>Nenhuma</b>, vê todas as unidades; vinculado a uma unidade, vê somente os dados dela.</td></tr>
+  <tr><td><b>Administrador</b></td><td>Tudo o que o gestor faz, em todas as unidades, e ainda: usuários de qualquer perfil, unidades, configurações do sistema, auditoria e exclusão de dados pessoais (LGPD).</td></tr>
+</table>
+
+<h2>1.2 Como acessar e instalar no celular</h2>
+<p>O endereço é <b>https://app.gerarinvitro.com.br</b>. No computador, basta abrir no navegador (Chrome, Edge, Safari ou Firefox). No celular, recomendamos instalar:</p>
+<ul>
+  <li><b>Android (Chrome):</b> abra o endereço, entre com seu login e toque em <b>Meu perfil › Instalar agora</b>. Também é possível pelo menu do Chrome (⋮) › <i>Instalar aplicativo</i> / <i>Adicionar à tela inicial</i>.</li>
+  <li><b>iPhone (Safari):</b> abra o endereço <b>no Safari</b>, toque em <b>Compartilhar</b> (quadrado com seta para cima) e depois em <b>Adicionar à Tela de Início</b>.</li>
+</ul>
+<p>Depois de instalado, o ícone da Gerar in Vitro aparece na tela inicial e o app abre em tela cheia. As atualizações do sistema chegam sozinhas: não é preciso reinstalar.</p>
+<div class="caixa atencao"><b>Permissão de localização</b>No primeiro check-in, o celular pergunta se o app pode usar a localização. O representante deve tocar em <b>Permitir</b> (no Android, ative também a “Localização precisa”). Sem essa permissão não é possível registrar visitas.</div>
+
+<!-- ============================== 2 ============================== -->
+<h1><span class="num">2</span>Primeiros passos após a instalação</h1>
+<p>Depois que o sistema for instalado na hospedagem, o administrador deve fazer, nesta ordem:</p>
+<ol class="passos">
+  <li><b>Entrar com o usuário administrador</b> criado na instalação e trocar a senha em <b>Meu perfil</b>.</li>
+  <li><b>Conferir as unidades</b> em <i>Administração › Unidades</i> (as oito unidades atuais já vêm cadastradas) e completar os endereços.</li>
+  <li><b>Preencher as configurações de LGPD</b> em <i>Administração › Configurações</i>: nome do encarregado de dados (DPO) e o texto do aviso de privacidade (já vem com um modelo). Informe também o <b>e-mail de contato técnico</b>.</li>
+  <li><b>Conhecer o painel com dados de exemplo</b> (opcional): em <i>Administração › Sistema</i>, clique em <b>Carregar dados de exemplo</b>. São representantes, médicos e visitas com nomes fictícios. Antes de começar o uso real, clique em <b>Apagar dados de exemplo</b> no mesmo lugar.</li>
+  <li><b>Cadastrar os usuários</b>: gestores e representantes (<i>Administração › Usuários</i>).</li>
+  <li><b>Médicos:</b> os representantes cadastram cada médico ao prospectá-lo. Se existir uma planilha, ela pode ser importada (<i>Administração › Importar médicos</i>).</li>
+  <li><b>Definir as metas do mês</b> de cada representante (<i>Administração › Metas</i>).</li>
+  <li><b>Treinar a equipe</b> usando os capítulos 3 (representantes) e 4 (encaminhamentos) deste manual.</li>
+</ol>
+<div class="caixa dica"><b>Dica</b>Faça uma visita de teste com um representante no próprio consultório da clínica antes de liberar para a equipe. Assim todos veem como funciona a validação por GPS.</div>
+
+<!-- ============================== 3 ============================== -->
+<h1><span class="num">3</span>Guia do representante</h1>
+<p>Este capítulo pode ser usado para treinar os representantes. A navegação no celular fica na barra inferior: <b>Início</b>, <b>Rota</b>, <b>Médicos</b> e <b>Resultados</b>. O menu (☰) no canto superior esquerdo dá acesso a <b>Meu perfil</b>, <b>Privacidade</b> e <b>Sair</b>.</p>
+
+<h2>3.1 Login e tela inicial</h2>
+<div class="par">
+  <figure class="cel"><img src="img/m-login.png"><figcaption>Tela de login</figcaption></figure>
+  <figure class="cel"><img src="img/m-inicio.png"><figcaption>Tela inicial do representante</figcaption></figure>
+</div>
+<p>No primeiro acesso, o sistema pede a troca da senha inicial e mostra o <b>aviso de privacidade</b>, que o representante precisa aceitar. A tela inicial mostra os números do mês (visitas, novos médicos, parceiros e conversão), a quilometragem percorrida, o tempo médio de visita, o progresso das <b>metas</b>, os médicos que <b>precisam de nova visita</b> e as <b>próximas visitas</b> do roteiro planejado.</p>
+
+<h2>3.2 Registrar uma visita (check-in)</h2>
+<div class="lado">
+  <figure class="cel"><img src="img/m-nova-visita.png"><figcaption>Nova Visita com localização validada</figcaption></figure>
+  <div>
+    <ol class="passos">
+      <li>Ao chegar ao consultório, toque em <b>Nova Visita</b>.</li>
+      <li>Digite parte do nome do médico e escolha-o na lista. Se ele ainda não estiver cadastrado, toque em <b>Cadastrar novo médico</b> e preencha especialidade, clínica, telefone, endereço e cidade. Ao informar uma cidade que tem unidade da clínica, o app preenche sozinho o estado e a unidade.</li>
+      <li>Se quiser, escreva observações (também podem ser escritas depois, no check-out).</li>
+      <li>Aguarde a caixa verde <b>“Localização validada”</b>, que mostra a distância até o consultório.</li>
+      <li>Toque em <b>Registrar Visita</b>. O cronômetro da visita começa.</li>
+    </ol>
+    <div class="caixa info"><b>Como a localização é validada</b>
+      <ul style="margin:0">
+        <li>O GPS precisa ter precisão de até <b>100 m</b>. Se o sinal estiver fraco, o app espera melhorar (vá para perto de uma janela ou saia do elevador).</li>
+        <li>O representante precisa estar a até <b>150 m</b> do consultório. Se a posição do consultório foi estimada só pelo endereço, a tolerância é maior (1 km) e o próprio check-in corrige a posição.</li>
+        <li>Se o médico ainda não tem localização, o primeiro check-in define onde fica o consultório.</li>
+      </ul>
+      Esses limites podem ser alterados em <i>Configurações</i> (seção 6.6).</div>
+  </div>
+</div>
+
+<h2>3.3 Visita em andamento e check-out</h2>
+<div class="lado">
+  <figure class="cel"><img src="img/m-visita-andamento.png"><figcaption>Visita em andamento</figcaption></figure>
+  <div>
+    <p>Enquanto a visita está aberta, a tela mostra o cronômetro, o campo de observações e a <b>classificação do médico</b>:</p>
+    <p><span class="chip r">Prospectado</span> primeiro contato · <span class="chip a">Em negociação</span> demonstrou interesse · <span class="chip v">Parceiro</span> já encaminha ou se comprometeu a encaminhar pacientes.</p>
+    <p>Ao terminar, ainda no consultório, toque em <b>Encerrar visita (check-out)</b>. O app registra a hora de saída, a duração e a nova classificação.</p>
+    <p>Se o médico precisa ser visitado de novo, marque <b>Precisa receber nova visita</b> e informe a data e o motivo (seção 3.4).</p>
+    <p>Se o check-out for feito longe do consultório (por exemplo, esqueceu e já saiu), o app pede confirmação e a visita fica marcada com o alerta <span class="chip">Check-out fora do raio</span> para o gestor.</p>
+    <p><b>Cancelar esta visita</b> só deve ser usado quando o check-in foi feito por engano.</p>
+    <div class="caixa atencao"><b>Importante</b>Só é possível ter uma visita aberta por vez. Enquanto uma visita estiver aberta, a tela inicial mostra o botão verde “Visita em andamento”.</div>
+  </div>
+</div>
+
+<h2>3.4 Médicos que precisam de nova visita</h2>
+<div class="lado">
+  <figure class="cel"><img src="img/m-nova-visita-lista.png"><figcaption>Filtro “Nova visita”, do mais atrasado ao mais distante</figcaption></figure>
+  <div>
+    <p>O representante marca quem precisa receber nova visita, com <b>data</b> e <b>motivo</b>, em qualquer um destes lugares:</p>
+    <ul>
+      <li>no <b>check-out</b>, ao encerrar a visita;</li>
+      <li>na <b>ficha do médico</b>, botão <b>Marcar nova visita</b>;</li>
+      <li>no <b>cadastro</b> do médico (novo ou em edição).</li>
+    </ul>
+    <p>Os marcados aparecem na <b>tela inicial</b> do representante responsável e no filtro <b>Nova visita</b> da tela Médicos. O gestor usa o mesmo filtro para acompanhar toda a equipe e também vê a data no relatório <i>Cadastro de médicos</i>.</p>
+    <p><span class="chip" style="background:#fdeaea;color:#b3261e">atrasada</span> a data já passou · <span class="chip">hoje</span> · <span class="chip r">data futura</span></p>
+    <p>A marcação sai sozinha quando a visita é encerrada na data marcada ou depois dela. Para remover antes, use <b>Alterar › Remover</b> na ficha.</p>
+  </div>
+</div>
+
+<h2>3.5 Sem internet</h2>
+<p>Muitos consultórios têm sinal fraco. Se não houver internet, o check-in e o check-out são <b>salvos no celular</b> e aparece a faixa amarela “Sem internet”. Quando a conexão voltar, o app envia tudo sozinho. O ícone ⟳ no canto superior direito mostra quantos registros estão aguardando envio e permite enviar manualmente.</p>
+<p>Registros enviados depois recebem o alerta <span class="chip">Enviado offline</span>. Isso é apenas informativo: a localização e o horário são os do momento real do check-in.</p>
+<div class="caixa atencao"><b>Não desinstale o app nem limpe os dados do navegador</b>enquanto houver registros aguardando envio, senão eles serão perdidos.</div>
+
+<h2>3.6 Minha Rota e quilometragem</h2>
+<div class="par">
+  <figure class="cel"><img src="img/m-rota.png"><figcaption>Mapa do dia com as visitas numeradas</figcaption></figure>
+  <figure class="cel"><img src="img/m-rota-lista.png"><figcaption>Visitas do dia e km de cada trecho</figcaption></figure>
+</div>
+<p>A tela <b>Rota</b> mostra o mapa do dia com as visitas em ordem, ligadas pelo trajeto, a quilometragem total e o tempo em campo (do primeiro check-in ao último check-out). Use as setas ou o calendário para ver outros dias.</p>
+<ul>
+  <li>A quilometragem é calculada pela <b>rota real de carro</b> entre um check-in e o próximo no mesmo dia. O deslocamento de casa até a primeira visita não é contado.</li>
+  <li>Trechos em <b>linha tracejada</b> são estimativas (o serviço de rotas não respondeu no momento); nesses casos o sistema usa a distância em linha reta + 30%.</li>
+  <li>Em <b>Roteiro planejado</b>, o representante adiciona os médicos que pretende visitar no dia. Eles aparecem em “Próximas visitas” na tela inicial, com o botão <b>Visitar</b> e o atalho <b>Como chegar</b> (abre o Google Maps/Waze).</li>
+</ul>
+<div class="caixa info"><b>Por que não há rastreamento contínuo?</b>Por segurança e privacidade, aplicativos web só podem usar o GPS com o app aberto na tela. Por isso a localização é registrada apenas no check-in e no check-out, e a quilometragem é calculada pela rota entre as visitas. Isso também atende à LGPD: o representante não é rastreado fora das visitas.</div>
+
+<h2>3.7 Médicos e Resultados</h2>
+<div class="par">
+  <figure class="cel"><img src="img/m-ficha.png"><figcaption>Ficha do médico</figcaption></figure>
+  <figure class="cel"><img src="img/m-resultados.png"><figcaption>Resultados do mês</figcaption></figure>
+</div>
+<p><b>Médicos</b> lista a carteira com busca por nome, clínica ou cidade e filtros por classificação. A ficha mostra contatos (com botões <b>Ligar</b>, WhatsApp e <b>Como chegar</b>), o histórico de visitas, os encaminhamentos e a evolução da classificação. <b>Resultados</b> mostra os totais do mês, o progresso das metas, as visitas por dia, a carteira por classificação e o histórico de visitas.</p>
+
+<!-- ============================== 4 ============================== -->
+<h1><span class="num">4</span>Registrar encaminhamentos de pacientes</h1>
+<p>Os encaminhamentos podem ser registrados pelo <b>gestor</b> ou por alguém da <b>recepção</b>. O login de recepção é opcional e só dá acesso a essa tela e à consulta de médicos. Os representantes não registram encaminhamentos, porque eles contam pontos no próprio ranking.</p>
+<div class="lado">
+  <figure class="cel"><img src="img/m-recepcao.png"><figcaption>Registro de encaminhamento</figcaption></figure>
+  <div>
+    <p>É o encaminhamento que mostra quais médicos <b>realmente indicam pacientes</b>. Esse dado alimenta a taxa de conversão, o ranking dos representantes e os relatórios. Por isso, o ideal é registrar <b>no momento do atendimento</b>, perguntando ao paciente: <i>“Qual médico indicou a Gerar in Vitro?”</i></p>
+    <ol class="passos">
+      <li>Abra <b>Encaminhar</b> (perfil Recepção) ou <b>Encaminhamentos</b> (gestor).</li>
+      <li>Digite o nome do médico e escolha-o na lista.</li>
+      <li>Confira a data do atendimento e a quantidade de pacientes.</li>
+      <li>Se quiser, informe o <b>código interno</b> (nº do prontuário) e uma observação.</li>
+      <li>Toque em <b>Registrar encaminhamento</b>.</li>
+    </ol>
+    <div class="caixa atencao"><b>LGPD</b>Não escreva nome, CPF ou dados de saúde do paciente. O sistema foi feito para não guardar esses dados. Use, se precisar, apenas o código interno do prontuário.</div>
+    <p>O encaminhamento conta para o <b>representante responsável</b> pelo médico. Um lançamento errado pode ser excluído pela lixeira na lista de lançamentos: a recepção pode excluir os próprios lançamentos em até 24 horas; depois disso, só o gestor.</p>
+  </div>
+</div>
+<div class="caixa dica"><b>Médico ainda não cadastrado?</b>Se o paciente citar um médico que não está no sistema, avise o gestor ou o representante para cadastrá-lo e depois faça o lançamento com a data correta do atendimento.</div>
+
+<!-- ============================== 5 ============================== -->
+<h1><span class="num">5</span>Painel de gestão</h1>
+<p>Disponível para gestores e administradores, no computador ou no celular. No computador, o menu fica à esquerda; o sino no canto superior direito mostra quantos <b>alertas</b> aguardam revisão.</p>
+
+<h2>5.1 Filtros</h2>
+<p>As telas Dashboard, Mapa, Equipe, Visitas, Relatórios e Encaminhamentos têm a mesma barra de filtros: <b>Período</b> (hoje, esta semana, este mês, mês passado, últimos 30/90 dias, este ano ou datas livres), <b>Representante</b>, <b>Cidade</b> e <b>Unidade</b> (aparece quando houver mais de uma unidade cadastrada). O filtro escolhido é mantido ao trocar de tela.</p>
+
+<h2>5.2 Dashboard e indicadores</h2>
+<figure class="larga"><img src="img/d-dashboard.png"><figcaption>Painel de Gestão</figcaption></figure>
+<p>Os cartões mostram os totais do período e a variação em relação ao período anterior de mesmo tamanho (setas verdes ou vermelhas). Como cada número é calculado:</p>
+<table>
+  <tr><th style="width:40mm">Indicador</th><th>Cálculo</th></tr>
+  <tr><td>Visitas</td><td>Visitas concluídas no período (check-in e check-out).</td></tr>
+  <tr><td>Médicos</td><td>Médicos ativos na carteira e quantos foram cadastrados no período.</td></tr>
+  <tr><td>Parceiros</td><td>Médicos classificados como <i>Parceiro</i> no fim do período.</td></tr>
+  <tr><td>Conversão</td><td>Parceiros ÷ total de médicos cadastrados, no fim do período. Usa o histórico de classificação, então períodos passados mostram a situação daquela época.</td></tr>
+  <tr><td>Encaminhamentos</td><td>Pacientes encaminhados no período, registrados pelo gestor ou pela recepção.</td></tr>
+  <tr><td>Km entre visitas</td><td>Soma dos trechos de rota entre visitas consecutivas do mesmo dia.</td></tr>
+  <tr><td>Tempo médio de visita</td><td>Média do tempo entre check-in e check-out.</td></tr>
+  <tr><td>Alertas a revisar</td><td>Visitas com alguma marcação ainda não revisada pelo gestor (ver 5.5).</td></tr>
+</table>
+<p>Abaixo dos cartões: visitas por representante, gráfico de <b>produtividade</b> (visitas por dia de cada representante), funil de médicos, <b>ranking de desempenho</b>, quilometragem e tempo por representante, médicos que mais encaminharam, resultados por cidade e alertas recentes.</p>
+<div class="caixa info"><b>Como funciona o ranking</b>Cada representante soma pontos no período: <b>1 ponto por visita</b>, <b>2 por novo médico cadastrado</b>, <b>10 por novo parceiro</b> e <b>3 por paciente encaminhado</b> por médicos da sua carteira. Os pesos podem ser alterados em <i>Configurações</i>. A coluna <b>Meta</b> mostra o percentual da meta de visitas atingido.</div>
+
+<h2>5.3 Mapa de visitas</h2>
+<figure class="larga"><img src="img/d-mapa.png"><figcaption>Mapa interativo com as visitas e os trajetos de cada representante</figcaption></figure>
+<p>Cada cor é um representante; marque ou desmarque na legenda para mostrar ou esconder. Clique em um ponto para ver o médico, o representante, o horário, a duração e se há alerta, com atalho para a ficha do médico. A opção <b>Médicos cadastrados</b> mostra toda a carteira colorida pela classificação, o que ajuda a encontrar regiões com poucos parceiros.</p>
+
+<h2>5.4 Equipe</h2>
+<figure class="larga"><img src="img/d-equipe.png"><figcaption>Cartões da equipe</figcaption></figure>
+<p>Um cartão por representante, com posição no ranking, visitas, novos parceiros, encaminhamentos, km, tempo médio e percentual da meta. Clique no cartão para ver os detalhes. O botão <b>Cadastrar representante</b> leva ao cadastro de usuários.</p>
+
+<h2>5.5 Visitas e alertas</h2>
+<figure class="larga"><img src="img/d-alerta-detalhe.png"><figcaption>Detalhe de uma visita com alerta: consultório, check-in e check-out no mapa</figcaption></figure>
+<p>Lista todas as visitas do período. Marque <b>Somente alertas a revisar</b> para ver apenas as que precisam de atenção. Ao abrir uma visita, o mapa mostra o consultório (com o raio aceito), o ponto do check-in e o do check-out.</p>
+<p>Os alertas <b>não bloqueiam</b> a visita: eles indicam situações que o gestor deve conferir.</p>
+<table>
+  <tr><th style="width:45mm">Alerta</th><th>Significado e o que fazer</th></tr>
+  <tr><td><span class="chip">Fora do raio</span></td><td>Check-in longe do consultório (só ocorre se a política for “Sinalizar” ou se o registro foi enviado offline). Confira no mapa.</td></tr>
+  <tr><td><span class="chip">Check-out fora do raio</span></td><td>O representante encerrou a visita longe do consultório, geralmente porque esqueceu. Confira a duração.</td></tr>
+  <tr><td><span class="chip">Deslocamento impossível</span></td><td>A distância desde a visita anterior não cabe no tempo decorrido (acima de 120 km/h). Forte indício de registro irregular.</td></tr>
+  <tr><td><span class="chip">Sobreposição</span></td><td>A visita começou antes de a anterior terminar.</td></tr>
+  <tr><td><span class="chip">Duração longa</span></td><td>Mais de 4 horas: provável esquecimento do check-out.</td></tr>
+  <tr><td><span class="chip">GPS impreciso</span></td><td>Precisão do GPS pior que o limite (registro enviado offline).</td></tr>
+  <tr><td><span class="chip">Enviado offline</span></td><td>Registrado sem internet e enviado depois. Informativo.</td></tr>
+  <tr><td><span class="chip">Local definido no check-in</span></td><td>O consultório não tinha localização; foi usada a deste check-in. Confira se o ponto está certo, principalmente em médicos novos.</td></tr>
+  <tr><td><span class="chip">Local ajustado</span></td><td>A posição aproximada pelo endereço foi corrigida pelo check-in. Informativo.</td></tr>
+  <tr><td><span class="chip">Longe do endereço</span></td><td>Médico novo cadastrado longe do endereço informado. Confira o endereço.</td></tr>
+  <tr><td><span class="chip">Horário ajustado</span></td><td>O relógio do celular estava diferente do servidor; vale o horário do servidor.</td></tr>
+  <tr><td><span class="chip">Encerrada pelo gestor</span></td><td>O check-out foi lançado pelo gestor.</td></tr>
+</table>
+<p>Botões do detalhe: <b>Marcar como revisado</b> (o alerta sai da contagem), <b>Encerrar visita</b> (para visitas que ficaram abertas: informe o horário aproximado de saída) e <b>Cancelar visita</b> (a visita deixa de contar nos indicadores).</p>
+
+<h2>5.6 Relatórios em PDF e Excel</h2>
+<figure class="larga"><img src="img/d-relatorios.png"><figcaption>Relatórios</figcaption></figure>
+<p>Os relatórios respeitam os filtros escolhidos no topo da tela. Clique em <b>PDF</b> para um documento pronto para imprimir ou enviar, ou em <b>Excel</b> para uma planilha que pode ser trabalhada.</p>
+<table>
+  <tr><th style="width:52mm">Relatório</th><th>Conteúdo</th></tr>
+  <tr><td>Desempenho dos representantes</td><td>Ranking, visitas, médicos visitados, novos médicos e parceiros, encaminhamentos, metas e resultados por cidade.</td></tr>
+  <tr><td>Visitas</td><td>Cada visita com check-in, check-out, duração, distância do consultório, km do trecho, observações e alertas.</td></tr>
+  <tr><td>Quilometragem e deslocamento</td><td>Km, tempo de deslocamento e tempo em visitas por representante e por dia. Útil para reembolso de combustível.</td></tr>
+  <tr><td>Cadastro de médicos</td><td>Carteira com classificação, contatos, responsável, última e próxima visita, visitas e encaminhamentos no período.</td></tr>
+  <tr><td>Encaminhamentos</td><td>Pacientes encaminhados por médico, com cidade, representante e quem registrou.</td></tr>
+</table>
+
+<!-- ============================== 6 ============================== -->
+<h1><span class="num">6</span>Administração</h1>
+<p>Em <b>Administração</b> ficam todos os cadastros, sem necessidade de programação. Gestores veem as abas Usuários (somente representantes), Metas, Importar médicos e Especialidades. O administrador vê também Unidades, Configurações, Auditoria e Sistema.</p>
+
+<h2>6.1 Usuários</h2>
+<figure class="larga"><img src="img/d-admin-novo-usuario.png"><figcaption>Cadastro de usuário</figcaption></figure>
+<h3>Cadastrar um usuário</h3>
+<ol class="passos">
+  <li>Clique em <b>Novo usuário</b>.</li>
+  <li>Preencha nome completo, e-mail (será o login) e telefone.</li>
+  <li>Escolha o <b>perfil</b> (Representante, Gestor, Recepção ou Administrador) e a <b>unidade</b>.</li>
+  <li>Defina uma <b>senha inicial</b> (mínimo de 8 caracteres, com letras e números) e mantenha marcada a opção <b>Exigir troca de senha no próximo acesso</b>.</li>
+  <li>Clique em <b>Salvar</b> e passe o e-mail e a senha inicial para a pessoa por um canal seguro.</li>
+</ol>
+<p>Não há limite de usuários nem custo por usuário.</p>
+<h3>Esqueceu a senha</h3>
+<p>Clique em <b>Editar</b> no usuário, digite uma <b>nova senha</b> provisória, deixe marcada a troca obrigatória e salve. Por segurança, o sistema não envia senhas por e-mail.</p>
+<h3>Desligamento de um representante</h3>
+<p>Clique em <b>Editar</b> e desmarque <b>Usuário ativo</b>. O acesso é bloqueado na hora, em todos os aparelhos, e o histórico de visitas continua nos relatórios. Antes, transfira os médicos dele para outro representante (campo <i>Responsável</i> na ficha do médico).</p>
+<p>Se a pessoa pedir a exclusão dos seus dados pessoais (direito garantido pela LGPD), o administrador usa <b>Excluir dados (LGPD)</b> na edição do usuário: nome, e-mail e telefone são apagados e as coordenadas de GPS das visitas são removidas, mantendo apenas os totais (número de visitas, km) para não distorcer os indicadores. <b>Essa ação não pode ser desfeita.</b></p>
+
+<h2>6.2 Metas</h2>
+<figure class="larga"><img src="img/d-admin-metas.png"><figcaption>Metas do mês por representante</figcaption></figure>
+<p>Escolha o mês e preencha, para cada representante, as metas de <b>visitas</b>, <b>novos médicos</b>, <b>novos parceiros</b> e <b>encaminhamentos</b>. Abaixo de cada campo aparece o resultado já alcançado. <b>Copiar do mês anterior</b> repete as metas do mês passado. Clique em <b>Salvar metas</b>. As metas aparecem na tela inicial do representante e no painel do gestor.</p>
+
+<h2>6.3 Médicos: cadastro, classificação e localização</h2>
+<figure class="larga"><img src="img/d-medicos.png"><figcaption>Cadastro de médicos</figcaption></figure>
+<ul>
+  <li><b>Novo médico:</b> botão <b>+ Novo</b> na tela Médicos (o representante também pode cadastrar direto na Nova Visita). Campos: nome, CRM, especialidade, clínica, telefone (com indicação de WhatsApp), e-mail, endereço, cidade, estado, classificação, unidade, próxima visita, representante responsável e observações. O sistema avisa se já existir um médico com o mesmo nome na mesma cidade.</li>
+  <li><b>Classificação:</b> pode ser alterada pelo representante no check-out ou pelo gestor na edição. Toda mudança fica registrada com data e autor, e esse histórico é usado para calcular a conversão de períodos passados.</li>
+  <li><b>Responsável:</b> define de qual representante é o médico. Os encaminhamentos contam para esse representante.</li>
+  <li><b>Ajustar no mapa:</b> na ficha do médico, o gestor pode corrigir a posição do consultório clicando no ponto exato do mapa. Essa posição é a referência para validar os check-ins.</li>
+  <li><b>Excluir:</b> médicos sem visitas são excluídos; médicos com visitas são apenas <b>desativados</b>, para preservar o histórico.</li>
+</ul>
+
+<h2>6.4 Importar planilha de médicos</h2>
+<figure class="larga"><img src="img/d-admin-importar.png"><figcaption>Importação de médicos</figcaption></figure>
+<ol class="passos">
+  <li>Clique em <b>Baixar modelo</b> e abra o arquivo no Excel.</li>
+  <li>Preencha uma linha por médico. Só o <b>nome</b> é obrigatório. Colunas aceitas: nome, especialidade, clinica, telefone, whatsapp (sim/não), email, endereco, bairro, cidade, uf, cep, status (prospectado, negociação, parceiro), representante (e-mail do responsável), crm, observacoes.</li>
+  <li>No Excel, use <b>Salvar como › CSV (separado por ponto e vírgula)</b>.</li>
+  <li>Clique em <b>Escolher arquivo CSV</b>. O sistema mostra quantos médicos foram importados, quantos foram ignorados por já existirem e as linhas com erro.</li>
+  <li>Clique em <b>Localizar endereços pendentes</b> para posicionar os médicos importados no mapa (cerca de um por segundo; pode deixar rodando). Os que não forem localizados recebem a posição no primeiro check-in.</li>
+</ol>
+
+<h2>6.5 Especialidades e unidades</h2>
+<p><b>Especialidades:</b> a lista já vem com as especialidades mais comuns na indicação para reprodução assistida (ginecologia, obstetrícia, urologia, andrologia, endocrinologia, mastologia, oncologia e outras). Adicione ou renomeie conforme a necessidade.</p>
+<figure class="larga"><img src="img/d-admin-unidades.png"><figcaption>Unidades</figcaption></figure>
+<p><b>Unidades</b> (administrador): ao abrir uma unidade nova, clique em <b>Nova unidade</b> e informe nome, cidade, estado e endereço. Ela passa a aparecer na hora nos cadastros e filtros. Usuários, médicos e encaminhamentos ficam vinculados a uma unidade, o que permite filtrar o painel por unidade e limitar um gestor aos dados da sua unidade.</p>
+
+<h2>6.6 Configurações</h2>
+<figure class="larga"><img src="img/d-admin-config.png"><figcaption>Configurações do sistema (administrador)</figcaption></figure>
+<table>
+  <tr><th style="width:60mm">Configuração</th><th style="width:20mm">Padrão</th><th>Para que serve</th></tr>
+  <tr><td>Distância máxima até o consultório</td><td>150 m</td><td>Raio aceito no check-in. Aumente se houver muitos prédios grandes ou centros médicos.</td></tr>
+  <tr><td>Precisão mínima do GPS</td><td>100 m</td><td>Leituras de GPS menos precisas que isso são recusadas.</td></tr>
+  <tr><td>Check-in fora do raio</td><td>Recusar</td><td><b>Recusar</b> o registro, ou <b>Sinalizar</b>: aceitar e marcar com alerta para o gestor revisar.</td></tr>
+  <tr><td>Tolerância para endereço aproximado</td><td>1.000 m</td><td>Raio usado quando a posição do consultório veio só do endereço (menos precisa).</td></tr>
+  <tr><td>Velocidade máxima plausível</td><td>120 km/h</td><td>Acima disso, o deslocamento entre duas visitas é marcado como “impossível”.</td></tr>
+  <tr><td>Cálculo de rotas</td><td>OSRM</td><td>Serviço que calcula a quilometragem pela rota de carro. <b>OSRM</b> é gratuito e não precisa de cadastro. <b>OpenRouteService</b> é gratuito com cadastro (2.000 rotas/dia) e é a alternativa se o OSRM ficar instável. <b>Linha reta</b> não usa serviço externo.</td></tr>
+  <tr><td>Fator sobre a linha reta</td><td>1,3</td><td>Usado quando o serviço de rotas não responde (1,3 = 30% a mais que a linha reta).</td></tr>
+  <tr><td>Localizar endereços automaticamente</td><td>Sim</td><td>Posiciona no mapa os médicos cadastrados com endereço (OpenStreetMap, gratuito).</td></tr>
+  <tr><td>E-mail de contato técnico</td><td>—</td><td>Informado ao OpenStreetMap, como pede a política de uso do serviço gratuito.</td></tr>
+  <tr><td>Pontuação do ranking</td><td>1 / 2 / 10 / 3</td><td>Pontos por visita, novo médico, novo parceiro e paciente encaminhado.</td></tr>
+  <tr><td>Encarregado de dados (DPO)</td><td>—</td><td>Nome e e-mail exibidos no aviso de privacidade.</td></tr>
+  <tr><td>Guardar coordenadas detalhadas por</td><td>24 meses</td><td>Depois desse prazo, as coordenadas de GPS das visitas são apagadas e ficam só os totais.</td></tr>
+  <tr><td>Manter conectado por</td><td>30 dias</td><td>Sem uso por esse período, é preciso fazer login de novo.</td></tr>
+  <tr><td>Aviso de privacidade</td><td>modelo</td><td>Texto mostrado no primeiro acesso de cada usuário e na tela Privacidade. Revise com o jurídico da clínica.</td></tr>
+</table>
+
+<h2>6.7 Auditoria e Sistema</h2>
+<p><b>Auditoria</b> registra quem fez o quê e quando: logins, cadastros e alterações de usuários e médicos, mudanças de configuração, exclusões, revisão e cancelamento de visitas, exportação de dados pessoais. Use para investigar qualquer alteração indevida.</p>
+<p><b>Sistema</b> mostra a versão, a situação do servidor (PHP, banco de dados, conexão segura HTTPS), os totais de registros e a <b>rotina de manutenção</b>, que roda sozinha uma vez por dia: aplica o prazo de retenção do GPS (LGPD), apaga sessões expiradas e limpa registros técnicos antigos. O botão <b>Executar agora</b> roda a rotina na hora. O cartão <b>Dados de exemplo</b> carrega e apaga os nomes fictícios usados para conhecer o sistema; ele só permite carregar enquanto não houver médicos cadastrados.</p>
+<div class="caixa atencao"><b>Antes de apagar os dados de exemplo</b>Tudo o que foi lançado para os médicos fictícios durante o treinamento também é apagado. Não use um médico ou representante de exemplo para registrar algo real.</div>
+
+<!-- ============================== 7 ============================== -->
+<h1><span class="num">7</span>LGPD: proteção de dados</h1>
+<p>O sistema foi construído para coletar o mínimo de dados pessoais e dar transparência e controle a quem é monitorado:</p>
+<table>
+  <tr><th style="width:52mm">Dado</th><th>Como é tratado</th></tr>
+  <tr><td>Localização do representante</td><td>Coletada <b>somente</b> no check-in e no check-out, com o app aberto. Não há rastreamento em segundo plano nem fora do horário de trabalho. As coordenadas detalhadas são apagadas após o prazo de retenção (padrão de 24 meses).</td></tr>
+  <tr><td>Consentimento e transparência</td><td>No primeiro acesso, cada usuário lê e aceita o aviso de privacidade; a data do aceite fica registrada. O aviso pode ser relido a qualquer momento em <b>Privacidade (LGPD)</b>.</td></tr>
+  <tr><td>Acesso aos próprios dados</td><td>Em <b>Privacidade › Baixar meus dados</b>, qualquer usuário exporta seus dados pessoais e registros de visitas.</td></tr>
+  <tr><td>Exclusão</td><td>O administrador pode anonimizar um usuário (seção 6.1), atendendo ao pedido de exclusão.</td></tr>
+  <tr><td>Pacientes</td><td>O sistema <b>não</b> armazena nome, CPF ou dados de saúde de pacientes. O encaminhamento guarda apenas data, médico, quantidade e, opcionalmente, um código interno.</td></tr>
+  <tr><td>Médicos</td><td>Dados profissionais de contato (consultório, telefone comercial, especialidade), usados para o relacionamento comercial.</td></tr>
+  <tr><td>Segurança</td><td>Conexão criptografada (HTTPS), senhas guardadas com criptografia (bcrypt), bloqueio após várias tentativas de login erradas, sessões que expiram, permissões por perfil e registro de auditoria.</td></tr>
+  <tr><td>Controle dos dados</td><td>O banco de dados fica na hospedagem da própria clínica. Os serviços de mapas (OpenStreetMap/OSRM) recebem apenas coordenadas e endereços, sem nome de pessoas.</td></tr>
+</table>
+<div class="caixa atencao"><b>Responsabilidades da clínica</b>Nomear o encarregado de dados (DPO) e informá-lo nas Configurações; revisar o texto do aviso de privacidade com o jurídico; informar os representantes, também por escrito (por exemplo, no contrato ou em comunicado interno), que a localização é registrada nas visitas e para qual finalidade.</div>
+
+<!-- ============================== 8 ============================== -->
+<h1><span class="num">8</span>Backup e segurança</h1>
+<h2>8.1 Backup</h2>
+<p>O banco de dados contém todo o histórico e deve ter cópias regulares:</p>
+<ol class="passos">
+  <li>Entre no <b>cPanel da HostGator</b>.</li>
+  <li>Abra <b>Backup</b> (ou <i>Assistente de backup</i>).</li>
+  <li>Em <b>Baixar um backup do banco de dados MySQL</b>, clique no banco do aplicativo.</li>
+  <li>Guarde o arquivo baixado em local seguro (por exemplo, um drive da clínica com acesso restrito).</li>
+</ol>
+<p>Recomendação: <b>pelo menos uma vez por semana</b> e sempre antes de qualquer atualização do sistema. A HostGator também mantém backups automáticos, mas eles não substituem uma cópia sob controle da clínica.</p>
+<h2>8.2 Boas práticas</h2>
+<ul>
+  <li>Cada pessoa usa o <b>próprio login</b>. Nunca compartilhe senhas.</li>
+  <li>Tenha <b>dois administradores</b>, para não perder o acesso se um deles sair da clínica.</li>
+  <li>Desative o usuário no mesmo dia em que a pessoa for desligada.</li>
+  <li>Oriente os representantes a usar bloqueio de tela no celular.</li>
+  <li>Revise os alertas semanalmente. Representantes que sabem que os registros são conferidos raramente tentam burlá-los.</li>
+</ul>
+
+<!-- ============================== 9 ============================== -->
+<h1><span class="num">9</span>Perguntas frequentes e solução de problemas</h1>
+<table>
+  <tr><th style="width:62mm">Situação</th><th>O que fazer</th></tr>
+  <tr><td>“Sinal de GPS fraco” e o check-in não libera</td><td>Aguarde alguns segundos perto de uma janela ou na entrada do prédio. No Android, ative “Localização precisa” nas configurações de localização. Wi-Fi ligado melhora a precisão em ambientes fechados.</td></tr>
+  <tr><td>“Você está a X m do consultório” e o check-in é recusado</td><td>Confira se escolheu o médico certo. Se o consultório estiver mal posicionado no mapa, o gestor corrige em <b>Ajustar no mapa</b> na ficha do médico.</td></tr>
+  <tr><td>“Permissão de localização negada”</td><td>A permissão foi recusada. Android: toque no cadeado ao lado do endereço (ou em Configurações › Apps › Chrome › Permissões) e permita “Localização”. iPhone: Ajustes › Privacidade e Segurança › Serviços de Localização › Safari › “Durante o Uso” e ative “Localização Precisa”.</td></tr>
+  <tr><td>O representante esqueceu de fazer o check-out</td><td>O gestor abre a visita em <i>Visitas e alertas</i> e usa <b>Encerrar visita</b>, informando o horário aproximado de saída.</td></tr>
+  <tr><td>Check-in feito no médico errado</td><td>O representante usa <b>Cancelar esta visita</b> e faz o check-in de novo. Se já encerrou, o gestor cancela a visita no detalhe.</td></tr>
+  <tr><td>Esqueci a senha</td><td>Peça a um gestor (representantes) ou ao administrador para definir uma senha provisória (seção 6.1).</td></tr>
+  <tr><td>“Muitas tentativas. Aguarde 15 minutos”</td><td>Proteção contra invasão após várias senhas erradas. Aguarde 15 minutos e tente de novo, ou peça uma senha provisória.</td></tr>
+  <tr><td>Km do dia zerado ou baixo</td><td>A quilometragem só conta trechos entre visitas do mesmo dia. Com apenas uma visita no dia não há trecho. A ida de casa até a primeira visita não é contada.</td></tr>
+  <tr><td>Registros “aguardando envio” não somem</td><td>Abra o app com internet e toque no ícone ⟳. Se algum registro for recusado (por exemplo, visita já encerrada por outro aparelho), ele aparece com o motivo e pode ser descartado.</td></tr>
+  <tr><td>O app parece desatualizado</td><td>Feche e abra o app de novo: as atualizações são aplicadas automaticamente na abertura seguinte.</td></tr>
+  <tr><td>Trocou de celular</td><td>Basta instalar o app no aparelho novo e fazer login. Os dados ficam no servidor, não no celular (exceto registros ainda não enviados).</td></tr>
+</table>
+<div class="caixa info"><b>Precisa de uma função nova?</b>O código-fonte é da clínica. Ajustes de cadastro e configuração são feitos pelo painel, sem programação. Para funções novas, qualquer desenvolvedor PHP pode trabalhar no sistema usando a documentação técnica (arquivo <code>README.md</code> do projeto).</div>
+
+</body>
+</html>

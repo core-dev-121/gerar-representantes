@@ -1,0 +1,29 @@
+@page { size: A4; margin: 15mm 16mm 18mm; }
+:root { --roxo:#6a3d9a; --esc:#4a2a70; --claro:#f1ebf8; --verde:#2fa85a; --texto:#2a2238; --cinza:#6b5d82; }
+* { box-sizing: border-box; }
+body { font: 10pt/1.45 "Segoe UI", Roboto, Arial, sans-serif; color: var(--texto); margin: 0; }
+header { display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--verde); padding-bottom: 4mm; margin-bottom: 5mm; }
+header img { height: 17mm; }
+h1 { font-size: 18pt; margin: 0; color: var(--esc); line-height: 1.2; }
+header p { margin: 1mm 0 0; color: var(--cinza); }
+h2 { font-size: 12.5pt; color: var(--esc); margin: 6mm 0 2mm; break-after: avoid; }
+h3 { font-size: 10.5pt; color: var(--esc); margin: 4mm 0 1mm; break-after: avoid; }
+p { margin: 0 0 2mm; }
+ul, ol { margin: 0 0 2.5mm; padding-left: 6mm; } li { margin-bottom: .9mm; }
+table { width: 100%; border-collapse: collapse; font-size: 9.3pt; margin-bottom: 3mm; }
+thead { display: table-header-group; } tr { break-inside: avoid; }
+th { background: var(--roxo); color: #fff; text-align: left; padding: 1.5mm 2.2mm; font-weight: 600; }
+td { padding: 1.5mm 2.2mm; border-bottom: 1px solid #e4dcef; vertical-align: top; }
+.c { width: 14mm; text-align: center; } .cx { display: inline-block; width: 4.2mm; height: 4.2mm; border: 1.4px solid var(--roxo); border-radius: .8mm; }
+.lista { list-style: none; padding-left: 0; } .lista li { padding-left: 7mm; position: relative; margin-bottom: 1.4mm; } .lista li .cx { position: absolute; left: 0; top: .5mm; }
+.fala { background: #e6f6ec; border-left: 4px solid var(--verde); border-radius: 2mm; padding: 2mm 3.5mm; margin: 1.5mm 0 3mm; break-inside: avoid; }
+.fala::before { content: "Fale: "; font-weight: 700; color: #1d6b3a; }
+.nota { background: #fff6e0; border-left: 4px solid #f0b429; border-radius: 2mm; padding: 2mm 3.5mm; margin: 1.5mm 0 3mm; break-inside: avoid; }
+.info { background: var(--claro); border-left: 4px solid var(--roxo); border-radius: 2mm; padding: 2mm 3.5mm; margin: 1.5mm 0 3mm; break-inside: avoid; }
+.min { color: var(--verde); font-weight: 700; white-space: nowrap; }
+.linhas div { border-bottom: 1px solid #b9a9d0; height: 8mm; }
+.assina { display: flex; gap: 8mm; margin-top: 5mm; } .assina div { flex: 1; border-bottom: 1px solid var(--texto); height: 9mm; color: var(--cinza); font-size: 8.5pt; }
+.bloco { break-inside: avoid; } .pagina { break-before: page; }
+.guia .lista li { margin-bottom: 1.9mm; } .guia h2.pagina { margin-top: 0; }
+.lado { display: flex; gap: 8mm; align-items: flex-start; break-inside: avoid; margin-bottom: 5mm; } .lado > div { flex: 1; } .lado > div > h3:first-child { margin-top: 0; }
+.lado > img { width: 49mm; border: 1px solid #d8cbe8; border-radius: 3mm; } .larga { width: 100%; border: 1px solid #d8cbe8; border-radius: 2mm; margin-top: 2mm; }

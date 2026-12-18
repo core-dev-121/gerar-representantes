@@ -1,0 +1,5 @@
+# Configuração com senhas do banco (gerada pelo instalador)
+/config/config.php
+# Logs
+/storage/logs/*.log
+/entrega/
