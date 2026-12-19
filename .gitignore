@@ -3,3 +3,6 @@
 # Logs
 /storage/logs/*.log
 /entrega/
+
+# Senhas e acessos (nunca enviar)
+.env*

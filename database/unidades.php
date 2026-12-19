@@ -7,6 +7,7 @@ return [
     ['Uberlândia', 'MG'],
     ['Ipatinga', 'MG'],
     ['Nova Lima', 'MG'],
+    ['Varginha', 'MG'],
     ['Itabuna', 'BA'],
     ['Vitória da Conquista', 'BA'],
 ];
